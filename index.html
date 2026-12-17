@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#180407">
+  <meta name="description" content="Melmelades Vila-Seca. Descobreix sis sabors de melmelada artesana de petits elaboradors de proximitat. Col·lecció 2027.">
+  <title>Melmelades Vila-Seca · Pura maduixa</title>
+  <link rel="icon" href="img/p6.png">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="tienda.css">
+  <link rel="stylesheet" href="albara.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.6 7.5h14.8l1.1 13H3.5l1.1-13Z"/><path d="M8.2 9V6a3.8 3.8 0 0 1 7.6 0v3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3.3 11A8.7 8.7 0 1 1 6 18m-3-7V4m0 7h7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.3" d="M8.5 5v14m7-14v14"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
+  </defs></svg>
+  <div id="recorrido">
+    <main class="escena" id="escena">
+      <header class="top">
+        <a class="brand" href="#inicio" aria-label="Melmelades Vila-Seca · Torna a l’inici">
+          <span class="marca">MVS</span>
+          <span>Melmelades<br>Vila-Seca</span>
+        </a>
+        <nav class="desktop" id="mainTabs" role="tablist" aria-label="Menú principal">
+          <button id="tab-historia" role="tab" data-main="historia" data-go="0" aria-controls="view-historia" aria-selected="true"><span>Història</span></button>
+          <button id="tab-coleccion" role="tab" data-main="coleccion" data-panel="coleccion" aria-controls="view-coleccion" aria-selected="false" tabindex="-1"><span>Col·lecció</span></button>
+          <button id="tab-casa" role="tab" data-main="casa" data-panel="casa" aria-controls="view-casa" aria-selected="false" tabindex="-1"><span>Qui som</span></button>
+          <button id="tab-cesta" role="tab" data-main="cesta" class="carro" aria-controls="view-cesta" aria-selected="false" tabindex="-1" aria-label="Cistella"><svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span class="bagCount" hidden></span></button>
+          <i class="rail" aria-hidden="true"></i>
+        </nav>
+        <div class="tools">
+          <button class="burger" data-panel="menu" aria-label="Menú"><svg class="icon"><use href="#menu"/></svg></button>
+          <button class="basket" data-panel="cesta" aria-label="Cistella"><svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span class="bagCount" id="cuenta" hidden>0</span></button>
+        </div>
+      </header>
+      <div id="view-historia" role="tabpanel" aria-labelledby="tab-historia">
+      <div class="luz"></div>
+      <canvas id="cine" role="img" aria-label="El pot de melmelada de maduixa s’obre, s’inclina i deixa caure la melmelada sobre una torrada."></canvas>
+      <div class="grano"></div>
+      <h1 class="titular" id="intro">
+        <span class="lado uno"><span class="micro detalle">Melmelada artesana</span>Pura</span>
+        <span class="lado dos"><em>maduixa.</em><span class="micro detalle">Vila-seca <i></i> 250 g</span></span>
+      </h1>
+      <div class="copy abrimos" id="open" aria-hidden="true">
+        <span class="micro detalle">Vila-seca, Tarragona</span>
+        <h2>Fruita<br><em>de prop.</em></h2>
+        <p>Triem les melmelades de petits elaboradors de la zona.</p>
+      </div>
+      <div class="copy vuelco" id="tilt" aria-hidden="true">
+        <span class="micro detalle">Melmelada de maduixa</span>
+        <h2>A poc<br><em>a poc.</em></h2>
+      </div>
+      <div class="copy textura" id="macro" aria-hidden="true">
+        <span class="micro detalle">La textura</span>
+        <h2>Polpa <em>i<br>llavors.</em></h2>
+      </div>
+      <section id="final" class="copy final" inert>
+        <span class="micro detalle">Col·lecció 2027</span>
+        <h2>La fruita,<br><em>a cullerades.</em></h2>
+        <div id="sabores" aria-label="Sabors i ingredients"></div>
+        <div class="ctas">
+          <button class="primary" data-product="0">Vull un pot <span id="pvp"></span></button>
+          <button class="under" data-panel="coleccion">Tots els sabors <svg class="icon"><use href="#next"/></svg></button>
+        </div>
+      </section>
+      <footer class="transport">
+        <nav class="chapters" aria-label="Escenes de la història">
+          <div class="barras">
+            <button data-go="0" aria-label="El pot" aria-current="step"></button>
+            <button data-go="1" aria-label="Obrim el pot"></button>
+            <button data-go="2" aria-label="Inclinem el pot"></button>
+            <button data-go="3" aria-label="La caiguda"></button>
+            <button data-go="4" aria-label="L’esmorzar"></button>
+          </div>
+        </nav>
+        <button id="sigue" class="hint micro"><span>Llisca per obrir</span><svg width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor"><path d="M10 1v28M2 21l8 8 8-8"/></svg></button>
+        <button class="player" id="reproducir"><span>Reprodueix</span><b><svg class="icon"><use href="#play"/></svg></b></button>
+      </footer>
+      </div>
+      <div class="fallo" hidden><img alt="Melmelada de maduixa MVS" src="img/c27.jpg"><button data-panel="coleccion" class="primary">Veure la col·lecció</button></div>
+    </main>
+  </div>
+  <dialog id="panel" aria-labelledby="panelTitulo"><div id="interior">
+    <header class="subnav"><div class="panelLead"></div><div class="panelTools"></div></header>
+    <div id="view-coleccion" class="vista" role="tabpanel" aria-labelledby="tab-coleccion" hidden></div>
+    <div id="view-casa" class="vista" role="tabpanel" aria-labelledby="tab-casa" hidden></div>
+    <div id="view-cesta" class="vista" role="tabpanel" aria-labelledby="tab-cesta" hidden></div>
+    <div id="view-menu" class="vista" hidden></div>
+  </div></dialog>
+  <dialog id="albara" aria-labelledby="albTitle" aria-describedby="albNotice"></dialog>
+  <noscript>Activa el JavaScript per recórrer la història i provar la simulació de comandes.</noscript>
+  <script src="datos.js"></script>
+  <script src="fotos.js"></script>
+  <script src="frutas.js"></script>
+  <script src="tarro.js"></script>
+  <script src="pan.js"></script>
+  <script src="flujo.js"></script>
+  <script src="idioma.js"></script>
+  <script src="historia.js"></script>
+  <script src="moviment.js"></script>
+  <script src="albara.js"></script>
+  <script src="tienda.js"></script>
+</body>
+</html>

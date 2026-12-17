@@ -1,0 +1,154 @@
+/* Albarà de demostració · paleta i temps compartits amb la cistella */
+#albara{
+  --sheet-edge:clamp(24px,4.2vw,58px);
+  --line:1px solid #e8c38b3b;
+  --field-bg:#160f0c99;
+  --field-edge:#d6ad7d60;
+  --warning:#ffb5a2;
+  width:min(1040px,94vw);height:min(92dvh,1000px);max-height:100dvh;
+  overflow:clip;margin:auto;color:var(--mvs-cream);
+  background:radial-gradient(ellipse at 12% 0%,#48312485,transparent 58%),linear-gradient(120deg,#291b14,#1e1510 78%);
+  border:1px solid #c9975f5e;border-radius:14px;box-shadow:0 24px 96px #000b;
+}
+#albara[open]{display:grid;grid-template: auto minmax(0,1fr) / minmax(0,1fr);animation:albIn 365ms var(--mvs-ease)}
+#albara::backdrop{background:#0b0604c7;backdrop-filter:blur(10px);animation:softFade var(--mvs-in) var(--mvs-ease)}
+#albara .albBanner{
+  display:flex;align-items:center;gap:12px;padding:8px clamp(14px,2.4vw,32px) 8px var(--sheet-edge);
+  border-bottom:1px solid #edba8157;background:#48221b;color:#ffe1b9;
+  font-size:14px;font-weight:600;line-height:1.45;letter-spacing:.002em;
+}
+.albBanner>svg{width:21px;color:#ffbf88}
+#albClose{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #efc29775;display:grid;place-items:center;flex:none}
+#albClose:hover{background:#ffdfb61c}
+.albScroll,.albMark{grid-area:2/1;min-height:0;min-width:0}
+.albScroll{position:relative;overflow:auto;overscroll-behavior:contain;scroll-padding-block:20px;scrollbar-width:thin;scrollbar-color:#b9906e96 transparent}
+.albMark{pointer-events:none;display:grid;place-items:center;overflow:hidden;user-select:none;z-index:1}
+.albMark span{font:400 min(10vw,112px)/1 var(--type);letter-spacing:.055em;transform:rotate(-26deg);color:#ffd39e;opacity:.048}
+#albForm{padding:clamp(24px,3.8vh,44px) var(--sheet-edge) max(34px,env(safe-area-inset-bottom))}
+.albHead,.albBrand,.albSum,.albSum>span,#albForm footer,.albAutograph{display:flex;align-items:center}
+.albHead{justify-content:space-between;gap:18px;border-bottom:3px double #deaf746b;padding-bottom:24px}
+.albBrand{gap:16px}
+.albSeal{width:76px;aspect-ratio:1;position:relative;flex:none}
+.albSeal img{position:absolute;width:141%;max-width:none;left:-20.9%;top:-9.2%;clip-path:ellipse(35.3% 41.3% at 50.3% 50.8%)}
+.albBrand b{display:block;color:var(--mvs-gold);font-size:12px;line-height:1.45;letter-spacing:.15em}
+.albBrand span{display:block;margin-top:6px;color:var(--mvs-muted);font:italic 20px/1.18 var(--type)}
+#albTitle{margin:0;color:var(--mvs-cream);font:400 clamp(50px,5.6vw,78px)/1 var(--type);letter-spacing:-.05em;outline:none}
+#albForm h3{display:flex;align-items:center;gap:18px;margin:26px 0 16px;font:400 clamp(25px,2.2vw,32px)/1.07 var(--type);color:var(--mvs-gold);letter-spacing:-.026em}
+#albForm h3::after{content:"";flex:1;border-top:var(--line)}
+.albMeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.albMeta>div{display:flex;flex-direction:column;gap:6px}
+.albMeta>div+div{border-left:var(--line);padding-left:12%}
+.albMeta dt{font-size:13px;color:var(--mvs-muted)}
+.albMeta dd{font-size:17px;font-weight:600;letter-spacing:.015em}
+#albHelp{font-size:14px;line-height:1.4;margin:-8px 0 18px;color:var(--mvs-muted)}
+.albGrid{display:grid;grid-template-columns:1.38fr 1fr;gap:16px 24px}
+.albWide{grid-column:1/-1}
+.albField{min-width:0;display:flex;flex-direction:column;gap:7px;font:500 14px/1.3 Arial,Helvetica,sans-serif}
+.albScroll .albReveal:not(:focus-within){animation:albPart var(--mvs-in) var(--mvs-ease) calc(var(--pos,0) * var(--mvs-step) + 60ms) backwards}
+#albara :is(input,textarea){
+  width:100%;min-width:0;min-height:44px;padding:11px 14px;outline:none;border-radius:8px;
+  color:var(--mvs-cream);background:var(--field-bg);border:1px solid var(--field-edge);
+  font:400 16px/1.35 Arial,Helvetica,sans-serif;caret-color:var(--mvs-gold);scroll-margin-block:14px;
+}
+#albara textarea{resize:vertical}
+#albara ::placeholder{color:#bea994;opacity:1}
+#albara :is(input,textarea):focus{border-color:var(--mvs-gold);box-shadow:0 0 0 3px #ffd19026}
+#albara [aria-invalid=true]{border-color:#f59e86}
+#albara [aria-invalid=true]:focus{box-shadow:0 0 0 3px #f59e862e}
+.albField small{color:var(--mvs-muted);font-size:12px;line-height:1.35;font-family:Arial,Helvetica,sans-serif}
+.albField .albError{color:var(--warning);font-size:13px}
+.albError:empty,.albField:has([aria-invalid=true]) small:not(.albError){display:none}
+.albScroll table{border-collapse:collapse;width:100%;margin-top:32px;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+.albScroll tr{border-block:var(--line)}
+.albScroll th{background:#dfad6912;font-size:12.5px;line-height:1.38;color:var(--mvs-gold);padding:13px 8px}
+.albScroll th:nth-child(4),.albScroll th:nth-child(5){width:11%}
+.albScroll th:last-child{width:20%}
+.albScroll td{padding:18px 8px;line-height:1.45}
+.albScroll :is(td,th):not(:nth-child(2)):not(:last-child){text-align:center}
+.albScroll td:nth-child(2){min-width:175px}
+.albScroll td strong{display:block;font:400 21px/1.1 var(--type);letter-spacing:-.02em;margin-bottom:4px}
+.albScroll td strong+span{font-size:13px;color:var(--mvs-muted)}
+.albPrice{margin-top:6px;font-size:12px;color:var(--mvs-muted);display:flex;flex-wrap:wrap;gap:3px 12px}
+.albPrice b{color:var(--mvs-cream);white-space:nowrap}
+.albKey{display:none}
+.albSum{justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0;border-bottom:3px double #deaf745e}
+.albSum>span{font-size:15px;gap:10px;flex-wrap:wrap}
+.albSum small,.albSum>span:first-child{color:var(--mvs-muted);font-size:13px}
+.albSum b{color:var(--mvs-cream)}
+.albSum strong{font:400 34px/1 var(--type);letter-spacing:-.035em;color:var(--mvs-gold);margin-left:10px}
+.albAutograph{min-height:45px;padding:0 8px;font:italic 26px var(--type);color:var(--mvs-gold);border-bottom:var(--line);gap:14px}
+#albForm footer{gap:24px;justify-content:space-between;border-top:var(--line);margin-top:26px;padding-top:24px}
+#albForm footer p{margin:0;font-size:13px;color:var(--mvs-muted);max-width:34em}
+#albara .primary{min-height:50px;gap:18px;padding-inline:24px}
+#albSubmit[aria-busy=true]{cursor:progress;pointer-events:none}
+#albSubmit[aria-busy=true] svg{display:none}
+#albSubmit[aria-busy=true]::after{content:"";width:16px;height:16px;border:2px solid #4229124d;border-top-color:currentColor;border-radius:50%;animation:albSpin .75s linear infinite}
+.albDone{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 6%;gap:30px}
+.albDone>*{animation:albPart var(--mvs-in) var(--mvs-ease) backwards}
+.albDone [role=status]{animation-delay:var(--mvs-step)}
+.albDone #albTitle{font-size:clamp(44px,5.2vw,72px);max-width:13em;text-wrap:balance}
+.albDone p{margin:18px auto 28px;color:var(--mvs-muted);text-wrap:balance;font-size:clamp(16px,1.3vw,19px)}
+.albDone b{color:var(--mvs-gold);font-size:14px;letter-spacing:.18em}
+.albDone .primary{animation-delay:calc(2 * var(--mvs-step))}
+.albCheck{position:relative;width:84px;aspect-ratio:1;color:var(--mvs-gold)}
+.albCheck svg{width:100%;display:block}
+.albCheck::before{content:"";position:absolute;inset:0;border-radius:50%;background:#ffe5a2;opacity:0;animation:albPulse 800ms var(--mvs-ease) 200ms}
+.albCheck path{stroke-dasharray:1;stroke-dashoffset:0;animation:albDraw var(--mvs-draw) var(--mvs-ease) 100ms backwards}
+@keyframes albIn{from{opacity:0;transform:translateY(14px) scale(.99);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes albPart{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes albSpin{to{transform:rotate(360deg)}}
+@keyframes albDraw{from{stroke-dashoffset:1}}
+@keyframes albPulse{0%{opacity:0;transform:scale(.8)}30%{opacity:.15}100%{opacity:0;transform:scale(1.65)}}
+@media(max-width:900px){
+  #albara{--sheet-edge:clamp(18px,4.5vw,36px);width:100%;height:100dvh;border:0;border-radius:0}
+  #albara .albBanner{padding-top:max(10px,env(safe-area-inset-top))}
+  .albScroll :is(table,tbody){display:block}
+  .albScroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .albScroll tbody{display:grid;gap:14px}
+  .albScroll tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;border:var(--line);border-radius:12px;padding:18px;background:#523b282b}
+  #albara td{display:block;text-align:left;padding:0;min-width:0}
+  #albara td:nth-child(2),#albara td:last-child{grid-column:1/-1}
+  #albara td:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;color:var(--mvs-gold);font-size:13px;font-weight:600}
+  #albara td:nth-child(2){border-bottom:var(--line);padding-bottom:14px}
+  #albara td:nth-child(2) .albKey{display:none}
+  .albKey{display:block;color:var(--mvs-gold);font-size:12px;margin-bottom:4px}
+  .albPrice{gap:4px 16px;font-size:13px}
+}
+@media(max-width:620px){
+  #albara .albBanner{gap:10px;font-size:12px;padding-right:12px}
+  #albClose{width:36px;height:36px}
+  .albBanner>svg{width:18px}
+  .albHead{flex-direction:column;align-items:flex-start;padding-bottom:18px;gap:16px}
+  .albBrand{gap:11px}
+  .albBrand b{font-size:10px;letter-spacing:.10em}
+  .albBrand span{font-size:16px;margin-top:3px}
+  .albSeal{width:54px}
+  .albMark span{font-size:12vw;transform:rotate(-40deg)}
+  .albGrid{grid-template-columns:minmax(0,1fr);gap:17px}
+  .albMeta{grid-template-columns:auto auto auto;gap:6px}
+  .albMeta>div+div{padding-left:9%}
+  .albMeta dt{font-size:12px}
+  .albMeta dd{font-size:14px}
+  #albForm h3{margin-top:22px}
+  .albSum{align-items:flex-end;flex-direction:column;margin-bottom:26px}
+  .albSum strong{font-size:30px}
+  #albForm footer{flex-direction:column;gap:16px}
+  #albForm footer .primary{width:100%}
+  .albDone{gap:22px}
+  .albCheck{width:70px}
+}
+@media(max-width:360px){
+  #albara{--sheet-edge:14px}
+  .albMeta>div+div{padding-left:6%}
+  .albMeta dd{font-size:12px;letter-spacing:0}
+  .albMeta dt{font-size:11px}
+  .albScroll tr{padding:14px}
+  .albDone #albTitle{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  #albara[open],#albara .albDone>*{animation:softFade var(--mvs-fade) ease}
+  #albara .albReveal,#albara .albCheck path,#albara .albCheck::before,
+  #albSubmit[aria-busy=true]::after,#panel .afterOrder :is(.bagDrawing,.emptyBag path){animation:none}
+  #albara .primary{transition:none;transform:none}
+  #albSubmit[aria-busy=true]::after{display:none}
+}
